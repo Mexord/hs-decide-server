@@ -1,0 +1,24 @@
+# Unraid: Compose-Projekt "hs-decide"
+# Image kommt aus der eigenen GitHub-Pipeline, Gewichte landen im Appdata-Cache.
+# Vor dem Start in Unraid die Variable DECISION_API_KEY setzen (Template/Env).
+services:
+  hs-decide:
+    image: ghcr.io/mexord/hs-decide-server:latest
+    container_name: hs-decide
+    restart: unless-stopped
+    ports:
+      - "8001:8001"
+    command:
+      - hindsight-decision
+      - serve
+      - hindsight-ai/hs-decide-1-flash
+      - --engine
+      - transformers
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+      - --api-key
+      - ${DECISION_API_KEY:?DECISION_API_KEY setzen}
+    volumes:
+      - /mnt/user/appdata/hs-decide/hf-cache:/cache
