@@ -53,6 +53,7 @@ jobs:
       - name: Bei Erfolg pushen
         if: success()
         run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
           docker tag hs-decide:test "$IMAGE:latest"
           docker tag hs-decide:test "$IMAGE:sha-${GITHUB_SHA::7}"
