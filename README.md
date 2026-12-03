@@ -28,4 +28,9 @@ HINDSIGHT_API_DECISION_MODEL_API_KEY=<DECISION_API_KEY>
 HINDSIGHT_API_DECISION_MODEL_MAX_REQUEST_TOKENS=8000
 ```
 
-Vision bewusst aus (HINDSIGHT_API_DECISION_MODEL_VISION nicht setzen).
+**Vision NICHT einschalten** (HINDSIGHT_API_DECISION_MODEL_VISION nicht setzen):
+die Transformers/CPU-Route des offiziellen Pakets liest Text-only — Bild-Anfragen
+werden serverseitig abgelehnt (TEXT_ONLY im server.py, nicht konfigurierbar).
+Hindsight wuerde sonst Bilder schicken und Fehler zurueckbekommen. Vision via
+selbst-host braucht vLLM/GPU; Alternativen: Hindsight Inference Cloud
+(hs-decide-1-flash-mm) oder text-only lassen.
