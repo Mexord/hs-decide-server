@@ -26,10 +26,13 @@ jobs:
         run: |
           docker run -d --name hs-decide -p 8001:8001 hs-decide:test
           for i in $(seq 1 120); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://localhost:8001/docs 2>/dev/null)
+            code=$(curl -s -o /dev/null -w '%{http_code}' -m 5 http://localhost:8001/docs 2>/dev/null) || true
             rc=$?
             if [ "$rc" = "0" ] && [ "$code" != "000" ]; then
               echo "Server antwortet nach $i Versuchen (HTTP $code)"; exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Status}}' hs-decide 2>/dev/null)" = "exited" ]; then
+              echo "::error::Container ist exited"; docker logs hs-decide; exit 1
             fi
             sleep 5
           done
